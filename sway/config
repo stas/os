@@ -1,0 +1,112 @@
+set $mod Mod4
+
+output * scale 1.7
+output * bg #000000 solid_color
+
+input * {
+    xkb_layout "ro,ru"
+    xkb_variant ",phonetic"
+    xkb_options "grp:lalt_lshift_toggle"
+}
+
+input type:touchpad {
+    dwt enabled
+    tap enabled
+    natural_scroll enabled
+    accel_profile "adaptive"
+}
+
+
+bindsym $mod+T exec alacritty
+bindsym $mod+B exec firefox
+bindsym $mod+Space exec wmenu-run -i -f 'Inter 12' -s ffffff -S 000000
+bindsym $mod+L exec hyprlock
+bindsym $mod+P exec grim -g "$(slurp)" ~/Downloads/Screenshot-$(date +%F_%T).png
+bindsym $mod+E exec alacritty -e vim
+
+bindsym $mod+w kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Do you really want to exit?' -B 'Yes' 'swaymsg exit'
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Switch to workspace
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+
+# Make the current focus fullscreen
+bindsym $mod+f fullscreen
+# Toggle the current focus between tiling and floating mode
+bindsym $mod+v floating toggle
+
+bindsym XF86AudioRaiseVolume exec swayosd-client --output-volume raise
+bindsym XF86AudioLowerVolume exec  swayosd-client --output-volume lower
+bindsym XF86AudioMute exec swayosd-client --output-volume mute-toggle
+bindsym XF86AudioMicMute exec swayosd-client --input-volume mute-toggle
+bindsym XF86MonBrightnessUp exec swayosd-client --brightness raise
+bindsym XF86MonBrightnessDown exec swayosd-client --brightness lower
+bindsym --release Caps_Lock exec swayosd-client --caps-lock
+bindswitch --reload --locked lid:on exec hyprlock --immediate-render
+
+# Base16 colors: grayscale-dark
+set $c_base00 #101010
+set $c_base01 #252525
+set $c_base03 #525252
+set $c_base05 #b9b9b9
+set $c_base07 #f7f7f7
+set $c_base08 #7c7c7c
+set $c_base0D #686868
+
+# # Element               border    bg        text      indicator childborder
+client.focused          $c_base05 $c_base0D $c_base00 $c_base0D $c_base0D
+client.focused_inactive $c_base01 $c_base01 $c_base05 $c_base03 $c_base01
+client.unfocused        $c_base01 $c_base00 $c_base05 $c_base01 $c_base01
+client.urgent           $c_base08 $c_base08 $c_base00 $c_base08 $c_base08
+client.placeholder      $c_base00 $c_base00 $c_base05 $c_base00 $c_base00
+client.background       $c_base07
+
+floating_modifier $mod normal
+default_border pixel 2
+smart_borders on
+hide_edge_borders smart
+default_floating_border pixel 2
+focus_on_window_activation smart
+
+for_window [title="^.*"] title_format ""
+for_window [title="^popup"] floating enable
+for_window [app_id="galculator"] floating enable
+for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="iwgtk"] floating enable
+for_window [app_id="^4[Pp]ane"] floating enable
+
+bar {
+  swaybar_command waybar
+}
+
+# Patches / env jazz
+include /etc/sway/config.d/*
+
+exec {
+  gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+
+  iwgtk -i
+  swayosd-server
+  mako
+  poweralertd
+}
+
+exec_always {
+  autotiling
+}

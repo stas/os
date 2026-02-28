@@ -1,0 +1,86 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "spacing": 0,
+  "height": 24,
+  "modules-left": ["custom/launcher", "sway/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "tray",
+    "bluetooth",
+    "sway/language",
+    "pulseaudio",
+    "cpu",
+    "battery",
+    "custom/power"
+  ],
+  "sway/workspaces": {
+    "on-click": "activate",
+    "format": "{name}"
+  },
+  "cpu": {
+    "interval": 5,
+    "format": "󰍛 {load}",
+    "on-click": "alacritty --title=popup -e btop --force-utf"
+  },
+  "clock": {
+    "format": "{:L%A}",
+    "format": "{:L%d %B, %A %R}",
+    "tooltip": false,
+    "on-click": "gsimplecal"
+  },
+  "bluetooth": {
+    "format": " {status}",
+    "format-connected": " {device_alias}",
+    "format-connected-battery": " {device_alias} ({device_battery_percentage}%)",
+    "tooltip": false,
+    "on-click": "alacritty --title=popup -e bluetuith",
+    "interval": 5
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-discharging": "{icon} {capacity}%",
+    "format-charging": "{icon} {capacity}%",
+    "format-plugged": "",
+    "format-icons": {
+      "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+      "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+    "format-full": "󰂅",
+    "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%",
+    "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%",
+    "interval": 5,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    }
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "on-click": "pavucontrol",
+    "tooltip": false,
+    "scroll-step": 5,
+    "format-muted": "",
+    "format-icons": {
+      "default": ["", "", ""]
+    }
+  },
+  "sway/language": {
+    "format": "  {flag} {short}"
+  },
+  "custom/launcher": {
+    "format": " ⚡ ",
+    "tooltip": false,
+    "on-click": "wmenu-run -i -f 'Inter 12' -s ffffff -S 000000"
+  },
+  "custom/power": {
+    "format": " ⏻ ",
+    "tooltip": false,
+    "on-click": "swaynag -t warning -m 'Do you really want to exit?' -B 'Yes, exit sway' 'swaymsg exit'"
+  },
+  "tray": {
+    "icon-size": 12,
+    "spacing": 4
+  }
+}

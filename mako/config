@@ -1,0 +1,8 @@
+text-color=#CCCCCC
+border-size=1
+border-color=#000000
+border-radius=3
+background-color=#000000AA
+font=JetBrains 9
+default-timeout=4000
+max-visible=3

@@ -1,0 +1,42 @@
+* {
+  background-color: #000000;
+  color: #aaaaaa;
+
+  border: none;
+  border-radius: 3px;
+  min-height: 0;
+  font-family: 'JetBrainsMono Nerd Font';
+  font-size: 12px;
+}
+
+#workspaces button {
+  all: initial;
+  padding: 0 8px;
+  margin: 0 2px;
+  opacity: 0.5;
+}
+#workspaces button.focused {
+  opacity: 1;
+}
+
+#tray,
+#cpu,
+#battery,
+#language,
+#pulseaudio {
+  min-width: 12px;
+  margin: 0 8px;
+}
+
+#tray * {
+  padding: 0 4px;
+}
+
+tooltip {
+  padding: 3px;
+}
+
+
+.hidden {
+  opacity: 0;
+}

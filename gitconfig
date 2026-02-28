@@ -1,0 +1,43 @@
+[user]
+  email = stas@nerd.ro
+  name = Stas SUȘCOV
+  signingkey = FA8928DF
+
+[alias]
+  g = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%Creset' --abbrev-commit --date=relative
+
+[color]
+  branch = auto
+  diff = auto
+  status = auto
+  sh = auto
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+  dark = true
+
+[merge]
+  conflictStyle = zdiff3
+
+[fetch]
+  prune = true
+
+[push]
+  default = current
+
+[apply]
+  whitespace = nowarn
+
+[core]
+  autocrlf = input
+  safecrlf = warn
+  pager = delta
+
+[commit]
+  gpgsign = true
+
+[safe]
+  directory = /app
